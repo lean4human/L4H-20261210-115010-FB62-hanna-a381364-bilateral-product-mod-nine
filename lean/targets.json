@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-115010-FB62-hanna-a381364-bilateral-product-mod-nine",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ be the normalized generating series for OEIS A381364, with $a(0)=1$, defined by the coefficientwise identity\n\n$$\n\\frac13=\\sum_{j\\in\\mathbb Z}x^j A(x)^j\n  \\bigl(A(x)^j+2x\\bigr)^{j-1}\n  \\bigl(x^j+2A(x)\\bigr)^{j-1}.\n$$\n\nHanna conjectured that for every integer $n>0$,\n\n$$\na(n)\\equiv 6\\pmod{9}.\n$$",
+          "title": "Hanna’s modulo 9 conjecture for OEIS A381364",
+          "value": "The conjecture gives one residue class for every positive-degree coefficient of a generating series defined by a bilateral product identity."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ 是 OEIS A381364 的归一化生成函数，其中 $a(0)=1$，并满足逐系数恒等式\n\n$$\n\\frac13=\\sum_{j\\in\\mathbb Z}x^j A(x)^j\n  \\bigl(A(x)^j+2x\\bigr)^{j-1}\n  \\bigl(x^j+2A(x)\\bigr)^{j-1}.\n$$\n\nHanna 猜想，对每个正整数 $n$，都有\n\n$$\na(n)\\equiv 6\\pmod{9}.\n$$",
+          "title": "Hanna 的 OEIS A381364 模 9 同余猜想",
+          "value": "该猜想为由双边乘积恒等式定义的生成函数的所有正次系数给出统一的剩余类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A381364, COMMENTS, “Conjecture: for n > 0, a(n) == 6 (mod 9).” NAME and FORMULA (1) give the defining identity. OFFSET and the initial data fix the indexing and a(0) = 1.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the congruence in OEIS A381364. The TrureTuring team later formalized a proof for every positive index of the series in hanna_conjecture_a381364, with generating_equation and generating_unique identifying that series.",
+        "revision": "afba048fcdfd145580febc1abea62e37500bc466",
+        "sha256": "734db037fe2c528960aae24944773e525d1c4827edabeb419520cc6c0abeb086"
+      },
+      "state": "preparing",
+      "target_digest": "2563c567a1b56975b8e629b84bf3127728c92f0fb0e80d0f74507fe1fad28490"
+    }
+  }
 }
