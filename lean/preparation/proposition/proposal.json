@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$",
+      "id": "integer-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ, hannaA381364Equation A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $a(0)=1$",
+      "id": "normalization",
+      "lean_fragment": "PowerSeries.constantCoeff A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac13=\\sum_{j\\in\\mathbb Z}x^j A(x)^j\n  \\bigl(A(x)^j+2x\\bigr)^{j-1}\n  \\bigl(x^j+2A(x)\\bigr)^{j-1}.\n$$",
+      "id": "bilateral-term",
+      "lean_fragment": "private noncomputable def hannaA381364Embed : PowerSeries ℤ →+* LaurentSeries ℚ :=\n  (HahnSeries.ofPowerSeries ℤ ℚ).comp (PowerSeries.map (Int.castRingHom ℚ))\n\n/-- The summand of OEIS A381364 in the Laurent series field. -/\nnoncomputable def hannaA381364Term (A : PowerSeries ℤ) (j : ℤ) : LaurentSeries ℚ :=\n  let x := hannaA381364Embed PowerSeries.X\n  let B := hannaA381364Embed A\n  x ^ j * B ^ j * (B ^ j + 2 * x) ^ ((1 : ℤ) * j - 1) *\n    (x ^ j + 2 * B) ^ ((1 : ℤ) * j - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All powers in the summand are taken in the field $\\mathbb Q((x))$ of formal Laurent series. In degree $N\\ge 0$, use the terms with $-K\\le j\\le K$ for any integer $K\\ge N$. The $j>0$ terms have order at least $j$, and the $j=-k<0$ terms have order at least $k^2$. The $j=0$ term is $(1+2x)^{-1}(1+2A(x))^{-1}$. Thus each summand lies in $\\mathbb Q[[x]]$, and each coefficient sum stabilizes in the indicated window.",
+      "id": "coefficient-windows",
+      "lean_fragment": "    ∀ N K : ℕ, N ≤ K →\n      (∑ j ∈ Finset.Icc (-(K : ℤ)) K, (hannaA381364Term A j).coeff (N : ℤ)) =\n        if N = 0 then (1 / 3 : ℚ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that for every integer $n>0$,\n\n$$\na(n)\\equiv 6\\pmod{9}.\n$$",
+      "id": "positive-index-congruence",
+      "lean_fragment": "∀ n : ℕ, 0 < n → PowerSeries.coeff n A % 9 = 6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-afba048fcdfd145580febc1abea62e37500bc466",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target expresses the bilateral identity coefficientwise and states the full congruence for any normalized integer solution.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A381364, whose entry is dated 21 February 2025. The fixed TrureTuring development supplies the later formal proof and the existence and uniqueness of the normalized series.",
+      "motivation": "Hanna’s conjecture asks whether a bilateral generating identity forces the same residue modulo nine at every positive degree.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ be the normalized generating series for OEIS A381364, with $a(0)=1$, defined by the coefficientwise identity\n\n$$\n\\frac13=\\sum_{j\\in\\mathbb Z}x^j A(x)^j\n  \\bigl(A(x)^j+2x\\bigr)^{j-1}\n  \\bigl(x^j+2A(x)\\bigr)^{j-1}.\n$$\n\nHanna conjectured that for every integer $n>0$,\n\n$$\na(n)\\equiv 6\\pmod{9}.\n$$",
+      "title": "Hanna’s modulo 9 conjecture for OEIS A381364"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题把双边恒等式写成有理 Laurent 级数的逐系数等式，并对任何归一化整数系数解断言全部正下标的同余。",
+      "credit": "Paul D. Hanna 在 OEIS A381364 的 COMMENTS 栏提出猜想。该条目署期为 2025 年 2 月 21 日。固定提交中的 TrureTuring 成果提供后续形式化证明及归一化解的存在和唯一性。",
+      "motivation": "Hanna 的猜想询问，双边生成函数恒等式是否使每个正次系数模 9 都落在同一个剩余类。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ 是 OEIS A381364 的归一化生成函数，其中 $a(0)=1$，并满足逐系数恒等式\n\n$$\n\\frac13=\\sum_{j\\in\\mathbb Z}x^j A(x)^j\n  \\bigl(A(x)^j+2x\\bigr)^{j-1}\n  \\bigl(x^j+2A(x)\\bigr)^{j-1}.\n$$\n\nHanna 猜想，对每个正整数 $n$，都有\n\n$$\na(n)\\equiv 6\\pmod{9}.\n$$",
+      "title": "Hanna 的 OEIS A381364 模 9 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115010-FB62-hanna-a381364-bilateral-product-mod-nine",
+  "review_scope": {
+    "boundary_cases": "The zero summand has two inverse factors and contributes constant coefficient one third. The degree zero window may have radius zero. The congruence begins at index one.",
+    "correspondence": {
+      "conclusion": "Every coefficient of A at a strictly positive natural index has integer remainder six modulo nine.",
+      "correspondence": "The term valuations justify the window representation. Integer remainder six is equivalent to congruence to six modulo nine.",
+      "definitions": "The integral series embeds into rational Laurent series. The two binomial factors have the integer exponent j minus one.",
+      "hypotheses": "A has constant coefficient one. Every inclusive coefficient window from minus K to K with K at least N gives the coefficient of one third in degree N.",
+      "reviewer": "site-review-F5MVtkBPLczED_q18WB6HA9HgQvJC3SMRflcRMEJpng",
+      "scope": "This is the complete A381364 conjecture at scale one. A381365 is separately posed at scale two.",
+      "source_statement": "A381364 COMMENTS asserts residue six modulo nine at every positive index. NAME and FORMULA (1) fix the generating identity."
+    },
+    "dependencies": "The target uses Mathlib power series, the rational Laurent-series embedding, and integer remainder. The fixed TrureTuring existence, uniqueness and congruence declarations support the correspondence and the cited proof.",
+    "domains": "The series A has integer coefficients and the summand is evaluated in rational Laurent series. The index j is integer and n, N and K are natural.",
+    "nonvacuity": "The fixed generating_equation theorem supplies a normalized integral solution at scale one. The fixed generating_unique theorem shows every admissible series is that solution.",
+    "preparer": "site-publication-afba048fcdfd145580febc1abea62e37500bc466",
+    "reviewer": "site-review-F5MVtkBPLczED_q18WB6HA9HgQvJC3SMRflcRMEJpng",
+    "source_sha256": "734db037fe2c528960aae24944773e525d1c4827edabeb419520cc6c0abeb086",
+    "target_digest": "2563c567a1b56975b8e629b84bf3127728c92f0fb0e80d0f74507fe1fad28490"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A381364, COMMENTS, “Conjecture: for n > 0, a(n) == 6 (mod 9).” NAME and FORMULA (1) give the defining identity. OFFSET and the initial data fix the indexing and a(0) = 1.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the congruence in OEIS A381364. The TrureTuring team later formalized a proof for every positive index of the series in hanna_conjecture_a381364, with generating_equation and generating_unique identifying that series.",
+    "revision": "afba048fcdfd145580febc1abea62e37500bc466",
+    "sha256": "734db037fe2c528960aae24944773e525d1c4827edabeb419520cc6c0abeb086"
+  },
+  "source_digest": "734db037fe2c528960aae24944773e525d1c4827edabeb419520cc6c0abeb086",
+  "sources": {
+    "README.md": {
+      "sha256": "734db037fe2c528960aae24944773e525d1c4827edabeb419520cc6c0abeb086"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate noncomputable def hannaA381364Embed : PowerSeries ℤ →+* LaurentSeries ℚ :=\n  (HahnSeries.ofPowerSeries ℤ ℚ).comp (PowerSeries.map (Int.castRingHom ℚ))\n\n/-- The summand of OEIS A381364 in the Laurent series field. -/\nnoncomputable def hannaA381364Term (A : PowerSeries ℤ) (j : ℤ) : LaurentSeries ℚ :=\n  let x := hannaA381364Embed PowerSeries.X\n  let B := hannaA381364Embed A\n  x ^ j * B ^ j * (B ^ j + 2 * x) ^ ((1 : ℤ) * j - 1) *\n    (x ^ j + 2 * B) ^ ((1 : ℤ) * j - 1)\n\n/-- Normalization and the defining identity read in each finite coefficient window. -/\ndef hannaA381364Equation (A : PowerSeries ℤ) : Prop :=\n  PowerSeries.constantCoeff A = 1 ∧\n    ∀ N K : ℕ, N ≤ K →\n      (∑ j ∈ Finset.Icc (-(K : ℤ)) K, (hannaA381364Term A j).coeff (N : ℤ)) =\n        if N = 0 then (1 / 3 : ℚ) else 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, hannaA381364Equation A →\n    ∀ n : ℕ, 0 < n → PowerSeries.coeff n A % 9 = 6\n",
+    "state": "preparing",
+    "target_digest": "2563c567a1b56975b8e629b84bf3127728c92f0fb0e80d0f74507fe1fad28490"
+  },
+  "target_id": "proposition"
+}
