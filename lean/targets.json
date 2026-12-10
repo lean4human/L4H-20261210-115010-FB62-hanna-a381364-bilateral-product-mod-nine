@@ -24,6 +24,30 @@
           "value": "该猜想为由双边乘积恒等式定义的生成函数的所有正次系数给出统一的剩余类。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero summand has two inverse factors and contributes constant coefficient one third. The degree zero window may have radius zero. The congruence begins at index one.",
+        "correspondence": {
+          "conclusion": "Every coefficient of A at a strictly positive natural index has integer remainder six modulo nine.",
+          "correspondence": "The term valuations justify the window representation. Integer remainder six is equivalent to congruence to six modulo nine.",
+          "definitions": "The integral series embeds into rational Laurent series. The two binomial factors have the integer exponent j minus one.",
+          "hypotheses": "A has constant coefficient one. Every inclusive coefficient window from minus K to K with K at least N gives the coefficient of one third in degree N.",
+          "reviewer": "site-review-F5MVtkBPLczED_q18WB6HA9HgQvJC3SMRflcRMEJpng",
+          "scope": "This is the complete A381364 conjecture at scale one. A381365 is separately posed at scale two.",
+          "source_statement": "A381364 COMMENTS asserts residue six modulo nine at every positive index. NAME and FORMULA (1) fix the generating identity."
+        },
+        "dependencies": "The target uses Mathlib power series, the rational Laurent-series embedding, and integer remainder. The fixed TrureTuring existence, uniqueness and congruence declarations support the correspondence and the cited proof.",
+        "domains": "The series A has integer coefficients and the summand is evaluated in rational Laurent series. The index j is integer and n, N and K are natural.",
+        "evidence": {
+          "audit_sha256": "384a1f95f7ebdbe27f211f7472295dbbd18916753f92a71956b6118ed77c4b28",
+          "owner_pull_request": 1,
+          "proposal_sha256": "44605abf011ac7e51eec971e7cae48635fc388863976b5d668513edb133d1272"
+        },
+        "nonvacuity": "The fixed generating_equation theorem supplies a normalized integral solution at scale one. The fixed generating_unique theorem shows every admissible series is that solution.",
+        "preparer": "site-publication-afba048fcdfd145580febc1abea62e37500bc466",
+        "reviewer": "site-review-F5MVtkBPLczED_q18WB6HA9HgQvJC3SMRflcRMEJpng",
+        "source_sha256": "734db037fe2c528960aae24944773e525d1c4827edabeb419520cc6c0abeb086",
+        "target_digest": "2563c567a1b56975b8e629b84bf3127728c92f0fb0e80d0f74507fe1fad28490"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "afba048fcdfd145580febc1abea62e37500bc466",
         "sha256": "734db037fe2c528960aae24944773e525d1c4827edabeb419520cc6c0abeb086"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2563c567a1b56975b8e629b84bf3127728c92f0fb0e80d0f74507fe1fad28490"
     }
   }
