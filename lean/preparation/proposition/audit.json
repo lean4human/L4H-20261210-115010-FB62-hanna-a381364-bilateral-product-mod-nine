@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The expansion starts at zero. The conclusion separately restricts the coefficient index to strictly positive values.",
+      "clause": "integer-series",
+      "conclusion": "Every series meeting the premise has the asserted congruence at all positive coefficient indices.",
+      "definitions": "PowerSeries ℤ is the ring of formal series with integer coefficients indexed from zero, as in the source expansion.",
+      "dependencies": "Mathlib implements the integral formal power series ring. The pinned generating_unique identifies all series satisfying the premise.",
+      "hypotheses": "The coefficient ring is fixed by the type. Normalization and the defining window equalities form the premise hannaA381364Equation A.",
+      "nonvacuity": "The pinned generating_equation theorem at parameter one supplies a concrete integral series that meets both hypotheses.",
+      "quantifiers": "The universal binder ranges over every integer formal power series A. The identity qualifies candidates for the congruence.",
+      "scope_and_credit": "A381364 FORMULA gives this expansion. Its OFFSET and DATA confirm the indexing and integer sequence for Hanna’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero supplies the normalization and is excluded by the strictly positive index in the requested conclusion.",
+      "clause": "normalization",
+      "conclusion": "The congruence follows under this normalization together with the coefficientwise equation.",
+      "definitions": "PowerSeries.constantCoeff extracts the integer coefficient a(0) of x to the zeroth power.",
+      "dependencies": "The frozen definition and the pinned generating_unique hypothesis use the same Mathlib constant coefficient map.",
+      "hypotheses": "The first conjunct sets a(0) to one, as fixed by the initial data and OFFSET zero in the source.",
+      "nonvacuity": "The first conjunct of generating_equation witnesses the normalization of generatingSeries at parameter one.",
+      "quantifiers": "Every candidate series A in the universal target must satisfy the same degree-zero requirement.",
+      "scope_and_credit": "Hanna’s initial data and OFFSET specify the normalization. TrureTuring proves it for the series constructed in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j equal to zero both binomial exponents are minus one, and the factors have constant coefficients one and three.",
+      "clause": "bilateral-term",
+      "conclusion": "The two prefactors have exponent j, and both binomials have exponent j minus one at scale one.",
+      "definitions": "The map casts integer coefficients to rationals and embeds the series and its variable into the rational Laurent series field.",
+      "dependencies": "The pinned laurentTerm at scale one is definitionally the same term, including the coefficient map and the integer exponents.",
+      "hypotheses": "The normalization makes A a unit. The Laurent field interprets negative powers of x and the two binomial factors.",
+      "nonvacuity": "For normalized A the valuation bounds make every coefficient sum finite. The pinned existence theorem supplies such a solution.",
+      "quantifiers": "The term takes an integer j, covering negative, zero and positive indices in the source sum.",
+      "scope_and_credit": "A381364 NAME and FORMULA (1) give this summand. A381365 uses exponent 2j minus one in the two binomials.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N and K both zero only the zero term occurs. Its degree-zero coefficient is one third under the normalization.",
+      "clause": "coefficient-windows",
+      "conclusion": "The equality sets the window sum to one third in degree zero and zero in every higher degree, as required by the source identity.",
+      "definitions": "Finset.Icc selects the inclusive integer endpoints minus K and K, and the Laurent coefficient is taken at the integer image of N.",
+      "dependencies": "The pinned Laurent window and zero-term declarations support stabilization with the rational constant used in generating_equation.",
+      "hypotheses": "The valuation bounds for normalized A force every summand outside the window to vanish in degree N.",
+      "nonvacuity": "The pinned generating_equation at scale one establishes these equalities simultaneously for all admissible N and K.",
+      "quantifiers": "For each natural degree N the equation holds for every natural K at least N, summing over all integers j in the closed window.",
+      "scope_and_credit": "The finite windows express Hanna’s bilateral generating identity through the stated valuation bounds and coefficient extraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible index is one. Degree zero is handled by normalization and lies outside the congruence.",
+      "clause": "positive-index-congruence",
+      "conclusion": "The goal asserts the congruence in Hanna’s stated direction, with residue six and modulus nine.",
+      "definitions": "PowerSeries.coeff n A extracts a(n) as an integer. Its Euclidean remainder six modulo nine expresses the source congruence.",
+      "dependencies": "At scale one generating_unique identifies A with generatingSeries 1, whose coefficients satisfy hanna_conjecture_a381364.",
+      "hypotheses": "The conclusion assumes normalization and all coefficient window equalities for A, with the extra positivity condition on n.",
+      "nonvacuity": "The existence result supplies the normalized series. The positive-index statement applies to every positive degree of that series.",
+      "quantifiers": "For every admissible A the assertion covers each natural index n with zero strictly less than n.",
+      "scope_and_credit": "Paul D. Hanna is credited for the conjecture in A381364 COMMENTS. The fixed TrureTuring declaration supplies the later proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "44605abf011ac7e51eec971e7cae48635fc388863976b5d668513edb133d1272",
+  "repository": "lean4human/L4H-20261210-115010-FB62-hanna-a381364-bilateral-product-mod-nine",
+  "reviewer_operation": "site-review-F5MVtkBPLczED_q18WB6HA9HgQvJC3SMRflcRMEJpng",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five anchors cover the integer coefficient ring and indexing, the constant coefficient one, both factors of the bilateral summand with integer powers, all coefficient windows and their right-hand side, and the congruence at every positive index. This covers A381364 NAME, OFFSET, DATA, FORMULA (1), and the single conjecture in COMMENTS. FORMULA (2) gives the same identity by factoring the binomials and reversing the summation index. A381365 asks a separate conjecture for a different series.",
+  "source_digest": "734db037fe2c528960aae24944773e525d1c4827edabeb419520cc6c0abeb086",
+  "target_id": "proposition"
+}
